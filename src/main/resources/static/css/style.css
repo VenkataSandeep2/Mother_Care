@@ -1,0 +1,1012 @@
+@charset "UTF-8";
+@charset "UTF-8";
+
+/* ==================================
+   MOTHERCARE REGISTRATION PAGE
+================================== */
+
+.registration-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    min-height: 680px;
+    max-width: 1250px;
+    margin: 45px auto;
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 45px rgba(80, 45, 70, 0.10);
+}
+
+/* LEFT REGISTRATION PANEL */
+
+.registration-panel {
+    padding: 45px 55px;
+    background: #ffffff;
+}
+
+.registration-heading {
+    margin-bottom: 28px;
+}
+
+.registration-tag {
+    color: #c05c8c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.registration-heading h2 {
+    color: #493344;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.registration-heading p {
+    color: #88808a;
+    font-size: 14px;
+}
+
+.form-group-mc {
+    margin-bottom: 17px;
+}
+
+.form-group-mc label {
+    display: block;
+    color: #493344;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group-mc label span {
+    color: #e35c83;
+}
+
+.form-group-mc input {
+    width: 100%;
+    height: 45px;
+    padding: 10px 14px;
+    border: 1px solid #eadde5;
+    border-radius: 9px;
+    background: #fffafd;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group-mc input:focus {
+    border-color: #d77ba4;
+    box-shadow: 0 0 0 3px rgba(215,123,164,0.12);
+}
+
+.registration-terms {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 20px 0;
+    color: #716775;
+    font-size: 13px;
+}
+
+.register-button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #d77ba4, #b75e8b);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(183,94,139,0.25);
+}
+
+.login-link {
+    margin-top: 22px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #bc5c8b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* RIGHT BABY IMAGE SHOWCASE */
+
+.baby-showcase {
+    position: relative;
+    overflow: hidden;
+    min-height: 680px;
+    background: #f8eaf1;
+}
+
+.baby-showcase-overlay {
+    position: absolute;
+    z-index: 2;
+    top: 45px;
+    left: 30px;
+    right: 30px;
+    text-align: center;
+    color: #59384c;
+}
+
+.baby-showcase-overlay span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.baby-showcase-overlay h2 {
+    font-size: 30px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 14px 0;
+}
+
+.baby-showcase-overlay p {
+    font-size: 14px;
+}
+
+/* VERTICAL IMAGE MARQUEE */
+
+.baby-marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: absolute;
+    top: 245px;
+    left: 0;
+    width: 100%;
+    animation: babyScroll 25s linear infinite;
+}
+
+.baby-track {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 15px;
+}
+
+.baby-track img {
+    width: 42%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(80,40,60,0.12);
+}
+
+.baby-showcase:hover .baby-marquee {
+    animation-play-state: paused;
+}
+
+@keyframes babyScroll {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(calc(-100% - 18px));
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .registration-wrapper {
+        grid-template-columns: 1fr;
+        margin: 20px;
+    }
+
+    .baby-showcase {
+        min-height: 550px;
+    }
+
+    .registration-panel {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .registration-wrapper {
+        margin: 12px;
+        border-radius: 14px;
+    }
+
+    .registration-panel {
+        padding: 28px 20px;
+    }
+
+    .registration-heading h2 {
+        font-size: 25px;
+    }
+
+    .baby-showcase {
+        min-height: 480px;
+    }
+
+    .baby-showcase-overlay h2 {
+        font-size: 25px;
+    }
+
+    .baby-track img {
+        height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baby-marquee {
+        animation: none;
+    }
+}
+
+
+
+
+
+/* ==================================
+   MOTHERCARE LOGIN PAGE
+================================== */
+
+.login-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    min-height: 650px;
+    max-width: 1250px;
+    margin: 45px auto;
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 45px rgba(80, 45, 70, 0.10);
+}
+
+/* LOGIN FORM */
+
+.login-panel {
+    padding: 65px 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.login-heading {
+    margin-bottom: 35px;
+}
+
+.login-tag {
+    color: #c05c8c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.login-heading h2 {
+    color: #493344;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 15px 0 10px;
+}
+
+.login-heading p {
+    color: #88808a;
+    font-size: 14px;
+}
+
+/* PASSWORD FIELD */
+
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper input {
+    padding-right: 65px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #bc5c8b;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* LOGIN OPTIONS */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0 25px;
+    font-size: 13px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #716775;
+}
+
+.login-options a,
+.create-account-link a {
+    color: #bc5c8b;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-options a:hover,
+.create-account-link a:hover {
+    text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+    width: 100%;
+    height: 49px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #d77ba4, #b75e8b);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(183,94,139,0.25);
+}
+
+/* DIVIDER AND REGISTER LINK */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #aaa;
+    font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: #eee3e9;
+}
+
+.create-account-link {
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+/* RIGHT IMAGE SHOWCASE */
+
+.login-showcase {
+    position: relative;
+    overflow: hidden;
+    min-height: 650px;
+    background: #f8eaf1;
+}
+
+.login-showcase-overlay {
+    position: absolute;
+    z-index: 2;
+    top: 55px;
+    left: 25px;
+    right: 25px;
+    text-align: center;
+    color: #59384c;
+}
+
+.login-showcase-overlay span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.login-showcase-overlay h2 {
+    font-size: 31px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 15px 0;
+}
+
+.login-showcase-overlay p {
+    font-size: 14px;
+}
+
+/* IMAGE MARQUEE */
+
+.login-baby-marquee {
+    position: absolute;
+    top: 260px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: loginBabyScroll 25s linear infinite;
+}
+
+.login-baby-track {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 0 15px;
+}
+
+.login-baby-track img {
+    width: 42%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(80,40,60,0.12);
+}
+
+.login-showcase:hover .login-baby-marquee {
+    animation-play-state: paused;
+}
+
+@keyframes loginBabyScroll {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(calc(-100% - 16px));
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .login-wrapper {
+        grid-template-columns: 1fr;
+        margin: 20px;
+    }
+
+    .login-panel {
+        padding: 45px 30px;
+    }
+
+    .login-showcase {
+        min-height: 550px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .login-wrapper {
+        margin: 12px;
+        border-radius: 14px;
+    }
+
+    .login-panel {
+        padding: 35px 20px;
+    }
+
+    .login-heading h2 {
+        font-size: 27px;
+    }
+
+    .login-options {
+        flex-wrap: wrap;
+    }
+
+    .login-showcase {
+        min-height: 470px;
+    }
+
+    .login-baby-track img {
+        height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-baby-marquee {
+        animation: none;
+    }
+}
+
+
+
+/* MotherCare Dashboard */
+
+.dashboard-container {
+    padding: 25px;
+    background: #f8faf9;
+    min-height: 80vh;
+}
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.dashboard-welcome h2 {
+    color: #315c50;
+    font-weight: 700;
+}
+
+.dashboard-welcome p {
+    color: #777;
+}
+
+.dashboard-date {
+    background: #e7f3ee;
+    color: #315c50;
+    padding: 12px 20px;
+    border-radius: 10px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #e8eeeb;
+    height: 100%;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.dashboard-card h6 {
+    color: #777;
+}
+
+.dashboard-card h2 {
+    color: #315c50;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.dashboard-section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #e8eeeb;
+}
+
+.dashboard-section h4 {
+    color: #315c50;
+    font-weight: 650;
+    margin-bottom: 18px;
+}
+
+.quick-action {
+    display: block;
+    text-decoration: none;
+    background: #edf6f1;
+    color: #315c50;
+    padding: 18px 12px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.quick-action:hover {
+    background: #d8ebe1;
+    color: #23483c;
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-container {
+        padding: 15px;
+    }
+
+    .dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* ===================================
+   MOTHERCARE DASHBOARD
+=================================== */
+
+.mothercare-dashboard {
+    display: flex;
+    min-height: calc(100vh - 65px);
+    background: #f6f9f8;
+}
+
+/* Sidebar */
+
+.dashboard-sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #ffffff;
+    border-right: 1px solid #e5ece8;
+    padding: 25px 16px;
+}
+
+.sidebar-heading {
+    padding: 0 12px 25px;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.sidebar-heading h5 {
+    color: #176653;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.sidebar-heading small {
+    color: #89958f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 15px 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 12px;
+    margin-bottom: 7px;
+    border-radius: 8px;
+    color: #46574f;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: default;
+}
+
+.sidebar-menu li.active {
+    background: #e7f3ed;
+    color: #176653;
+    font-weight: 700;
+}
+
+.menu-icon {
+    font-size: 19px;
+    width: 24px;
+    text-align: center;
+}
+
+/* Main dashboard */
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.dashboard-page-header {
+    margin-bottom: 25px;
+}
+
+.dashboard-page-header h2 {
+    color: #176653;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.dashboard-page-header p {
+    color: #75827b;
+    margin-bottom: 0;
+}
+
+.welcome-panel {
+    background: #ffffff;
+    border: 1px solid #e6eeea;
+    border-radius: 14px;
+    padding: 35px;
+    margin-bottom: 25px;
+}
+
+.welcome-panel h2 {
+    color: #176653;
+    font-weight: 700;
+}
+
+.welcome-panel p {
+    color: #64746b;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+.dashboard-placeholder {
+    background: #ffffff;
+    border: 1px solid #e6eeea;
+    border-radius: 14px;
+    min-height: 220px;
+    padding: 35px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.placeholder-icon {
+    color: #198754;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.dashboard-placeholder h4 {
+    color: #176653;
+    font-weight: 700;
+}
+
+.dashboard-placeholder p {
+    color: #75827b;
+    max-width: 500px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+
+    .mothercare-dashboard {
+        flex-direction: column;
+    }
+
+    .dashboard-sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid #e5ece8;
+    }
+
+    .sidebar-heading {
+        display: none;
+    }
+
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 0;
+    }
+
+    .sidebar-menu li {
+        flex: 1 1 140px;
+        margin: 0;
+        justify-content: center;
+        font-size: 12px;
+        padding: 11px 7px;
+    }
+
+    .dashboard-main {
+        padding: 18px;
+    }
+
+    .welcome-panel {
+        padding: 23px;
+    }
+}
+
+/* =========================================
+   MOTHERCARE GENERAL DASHBOARD
+========================================= */
+
+.mc-dashboard-layout {
+    display: flex;
+    min-height: calc(100vh - 70px);
+    background: #f6f9f8;
+}
+
+/* Sidebar */
+
+.mc-sidebar {
+    width: 255px;
+    min-width: 255px;
+    background: #ffffff;
+    border-right: 1px solid #e5ece8;
+    padding: 25px 16px;
+}
+
+.mc-sidebar-heading {
+    padding: 0 12px 24px;
+    border-bottom: 1px solid #edf1ef;
+}
+
+.mc-sidebar-heading h5 {
+    color: #176653;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.mc-sidebar-heading small {
+    color: #89958f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mc-sidebar-menu {
+    list-style: none;
+    padding: 15px 0;
+    margin: 0;
+}
+
+.mc-sidebar-menu li {
+    margin-bottom: 7px;
+    border-radius: 8px;
+}
+
+.mc-sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    color: #46574f;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+}
+
+.mc-sidebar-menu li.active a,
+.mc-sidebar-menu li a:hover {
+    background: #e7f3ed;
+    color: #176653;
+}
+
+.mc-menu-icon {
+    width: 24px;
+    font-size: 19px;
+    text-align: center;
+}
+
+/* Main content */
+
+.mc-dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.mc-dashboard-header {
+    margin-bottom: 25px;
+}
+
+.mc-dashboard-header h2 {
+    color: #176653;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.mc-dashboard-header p {
+    color: #75827b;
+}
+
+/* Welcome card */
+
+.mc-welcome-card {
+    background: #ffffff;
+    border: 1px solid #e6eeea;
+    border-radius: 14px;
+    padding: 38px;
+    margin-bottom: 25px;
+}
+
+.mc-welcome-label {
+    color: #198754;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mc-welcome-card h2 {
+    color: #176653;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.mc-welcome-card p {
+    color: #64746b;
+    margin-bottom: 0;
+    line-height: 1.7;
+}
+
+/* Empty dashboard area */
+
+.mc-dashboard-placeholder {
+    min-height: 240px;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e6eeea;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.mc-placeholder-icon {
+    color: #198754;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.mc-dashboard-placeholder h4 {
+    color: #176653;
+    font-weight: 700;
+}
+
+.mc-dashboard-placeholder p {
+    color: #75827b;
+    max-width: 500px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .mc-dashboard-layout {
+        flex-direction: column;
+    }
+
+    .mc-sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+        border-right: none;
+        border-bottom: 1px solid #e5ece8;
+    }
+
+    .mc-sidebar-heading {
+        display: none;
+    }
+
+    .mc-sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 0;
+    }
+
+    .mc-sidebar-menu li {
+        flex: 1 1 140px;
+        margin: 0;
+    }
+
+    .mc-sidebar-menu li a {
+        justify-content: center;
+        font-size: 12px;
+        padding: 11px 7px;
+    }
+
+    .mc-dashboard-main {
+        padding: 18px;
+    }
+
+    .mc-welcome-card {
+        padding: 23px;
+    }
+}

@@ -1,0 +1,249 @@
+@charset "UTF-8";
+
+/* ==================================
+   MOTHERCARE REGISTRATION PAGE
+================================== */
+
+.registration-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    min-height: 680px;
+    max-width: 1250px;
+    margin: 45px auto;
+    background: #ffffff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 45px rgba(80, 45, 70, 0.10);
+}
+
+/* LEFT REGISTRATION PANEL */
+
+.registration-panel {
+    padding: 45px 55px;
+    background: #ffffff;
+}
+
+.registration-heading {
+    margin-bottom: 28px;
+}
+
+.registration-tag {
+    color: #c05c8c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.registration-heading h2 {
+    color: #493344;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.registration-heading p {
+    color: #88808a;
+    font-size: 14px;
+}
+
+.form-group-mc {
+    margin-bottom: 17px;
+}
+
+.form-group-mc label {
+    display: block;
+    color: #493344;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.form-group-mc label span {
+    color: #e35c83;
+}
+
+.form-group-mc input {
+    width: 100%;
+    height: 45px;
+    padding: 10px 14px;
+    border: 1px solid #eadde5;
+    border-radius: 9px;
+    background: #fffafd;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group-mc input:focus {
+    border-color: #d77ba4;
+    box-shadow: 0 0 0 3px rgba(215,123,164,0.12);
+}
+
+.registration-terms {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 20px 0;
+    color: #716775;
+    font-size: 13px;
+}
+
+.register-button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #d77ba4, #b75e8b);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(183,94,139,0.25);
+}
+
+.login-link {
+    margin-top: 22px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: #bc5c8b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* RIGHT BABY IMAGE SHOWCASE */
+
+.baby-showcase {
+    position: relative;
+    overflow: hidden;
+    min-height: 680px;
+    background: #f8eaf1;
+}
+
+.baby-showcase-overlay {
+    position: absolute;
+    z-index: 2;
+    top: 45px;
+    left: 30px;
+    right: 30px;
+    text-align: center;
+    color: #59384c;
+}
+
+.baby-showcase-overlay span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.baby-showcase-overlay h2 {
+    font-size: 30px;
+    line-height: 1.4;
+    font-weight: 700;
+    margin: 14px 0;
+}
+
+.baby-showcase-overlay p {
+    font-size: 14px;
+}
+
+/* VERTICAL IMAGE MARQUEE */
+
+.baby-marquee {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: absolute;
+    top: 245px;
+    left: 0;
+    width: 100%;
+    animation: babyScroll 25s linear infinite;
+}
+
+.baby-track {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 15px;
+}
+
+.baby-track img {
+    width: 42%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(80,40,60,0.12);
+}
+
+.baby-showcase:hover .baby-marquee {
+    animation-play-state: paused;
+}
+
+@keyframes babyScroll {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(calc(-100% - 18px));
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .registration-wrapper {
+        grid-template-columns: 1fr;
+        margin: 20px;
+    }
+
+    .baby-showcase {
+        min-height: 550px;
+    }
+
+    .registration-panel {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .registration-wrapper {
+        margin: 12px;
+        border-radius: 14px;
+    }
+
+    .registration-panel {
+        padding: 28px 20px;
+    }
+
+    .registration-heading h2 {
+        font-size: 25px;
+    }
+
+    .baby-showcase {
+        min-height: 480px;
+    }
+
+    .baby-showcase-overlay h2 {
+        font-size: 25px;
+    }
+
+    .baby-track img {
+        height: 145px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .baby-marquee {
+        animation: none;
+    }
+}
