@@ -10,7 +10,7 @@
 		<relativePath/>
 	</parent>
 	<groupId>com.mothercare</groupId>
-	<artifactId>MotherCare_</artifactId>
+	<artifactId>mothercare</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<name>MotherCare_</name>
