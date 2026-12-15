@@ -15,7 +15,7 @@ RUN mvn -B dependency:go-offline
 
 COPY src ./src
 
-RUN mvn -B clean package -DskipTests
+RUN mvn -B clean package -DskipTests && ls -lah /app/target/ && test -f /app/target/mothercare.war
 
 # =====================================
 # STAGE 2 - RUN APPLICATION
