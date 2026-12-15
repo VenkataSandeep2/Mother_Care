@@ -8,87 +8,115 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.mothercare.dto.PregnancyWeekProgress;
-import com.mothercare.entity.PregnancyProfile;
 import com.mothercare.entity.User;
+import com.mothercare.entity.PregnancyProfile;
 import com.mothercare.repository.UserRepository;
 import com.mothercare.repository.PregnancyProfileRepository;
+import com.mothercare.service.PregnancyProfileService;
 import com.mothercare.service.PregnancyWeekCalculatorService;
+import com.mothercare.dto.PregnancyWeekProgress;
 
 @Controller
 public class DashboardController {
 
     private final UserRepository userRepository;
-
     private final PregnancyProfileRepository pregnancyProfileRepository;
-
     private final PregnancyWeekCalculatorService pregnancyWeekCalculatorService;
+    private final PregnancyProfileService pregnancyProfileService;
 
-    public DashboardController(
-            UserRepository userRepository,
-            PregnancyProfileRepository pregnancyProfileRepository,
-            PregnancyWeekCalculatorService pregnancyWeekCalculatorService) {
+    
+    
+    public DashboardController(UserRepository userRepository, PregnancyProfileRepository pregnancyProfileRepository,
+			PregnancyWeekCalculatorService pregnancyWeekCalculatorService,
+			PregnancyProfileService pregnancyProfileService) {
+		super();
+		this.userRepository = userRepository;
+		this.pregnancyProfileRepository = pregnancyProfileRepository;
+		this.pregnancyWeekCalculatorService = pregnancyWeekCalculatorService;
+		this.pregnancyProfileService = pregnancyProfileService;
+	}
 
-        this.userRepository = userRepository;
-        this.pregnancyProfileRepository = pregnancyProfileRepository;
-        this.pregnancyWeekCalculatorService =
-                pregnancyWeekCalculatorService;
-    }
 
-    @GetMapping("/dashboard")
+
+	@GetMapping("/dashboard")
     public String showDashboard(Model model, Principal principal) {
 
-        // 1. Retrieve the currently logged-in user
+        if (principal == null) {
+            return "redirect:/login";
+        }
+
+        // Get logged-in user
         User user = userRepository.findByMobileNumber(principal.getName())
                 .orElseThrow(() ->
-                        new IllegalStateException("Logged-in user not found"));
+                    new IllegalStateException("Logged-in user not found"));
 
-        // 2. Verify onboarding completion
-        if (!Boolean.TRUE.equals(user.getOnboardingCompleted())
-                || user.getJourneyType() == null
-                || user.getJourneyType().isBlank()) {
-
-            return "redirect:/onboarding";
-        }
-
-        // 3. Add user information
         model.addAttribute("userName", user.getFullName());
-        model.addAttribute("journeyType", user.getJourneyType());
 
-        // 4. Pregnancy week calculation
-        if ("PREGNANCY".equals(user.getJourneyType())) {
+        model.addAttribute("journeyType", "PREGNANCY");
 
-            List<PregnancyProfile> activeProfiles =
-                    pregnancyProfileRepository
-                            .findByUserAndPregnancyStatus(user, "ACTIVE");
+        model.addAttribute("hasPregnancyProfile", false);
+        
+        model.addAttribute("pregnancyCompleted", false);
+        
+        model.addAttribute("deliveryReminder", "");
+        
+        // Get active pregnancy profile
+        List<PregnancyProfile> activeProfiles = pregnancyProfileRepository
+        										.findByUserAndPregnancyStatus(user, "ACTIVE");
 
-            if (!activeProfiles.isEmpty()) {
+        if (!activeProfiles.isEmpty()) {
 
-                PregnancyProfile profile = activeProfiles.get(0);
+            PregnancyProfile profile = activeProfiles.get(0);
 
-                PregnancyWeekProgress progress =
-                        pregnancyWeekCalculatorService
-                                .calculateProgress(profile);
+//            PregnancyWeekProgress progress = pregnancyWeekCalculatorService.calculateProgress(profile);
 
-                model.addAttribute("pregnancyProgress", progress);
-                model.addAttribute("hasPregnancyProfile", true);
+           // model.addAttribute("pregnancyProgress", progress);
+            model.addAttribute("hasPregnancyProfile", true);
+            
 
-            } else {
+            model.addAttribute("deliveryReminder",
+                pregnancyProfileService .getDeliveryReminder(profile));
 
-                model.addAttribute("hasPregnancyProfile", false);
+            try {
+
+                PregnancyWeekProgress progress = pregnancyWeekCalculatorService
+                									.calculateProgress(profile);
+
+                model.addAttribute( "pregnancyProgress", progress);
+
+            } catch (IllegalArgumentException| IllegalStateException ex) 
+            {
+
+                model.addAttribute("calculationError",ex.getMessage());
             }
+
+        }
+        else 
+        {
+
+            // GET COMPLETED PREGNANCY
+
+            pregnancyProfileService
+                .getLatestDeliveredPregnancy(user)
+                .ifPresent(profile -> 
+                {
+                	model.addAttribute( "pregnancyCompleted", true);
+
+                    model.addAttribute("completedPregnancy", profile);
+
+                    model.addAttribute("journeyType", "BABY_CARE");
+                });
         }
 
-        // 5. Dashboard page configuration
+
         model.addAttribute("pageTitle", "MotherCare - Dashboard");
 
-        model.addAttribute(
-                "contentPage",
-                "../dashboard/dashboard-content.jsp");
+        model.addAttribute("contentPage", "/WEB-INF/views/dashboard/dashboard-content.jsp");
 
-        model.addAttribute("activeMenu", "dashboard");
+        model.addAttribute( "activeMenu", "dashboard");
 
-        // 6. Display dashboard
+        model.addAttribute( "showSidebar", true);
+
         return "common/layout";
     }
 }

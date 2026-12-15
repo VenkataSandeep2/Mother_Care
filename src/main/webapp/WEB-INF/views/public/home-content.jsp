@@ -92,15 +92,7 @@
                     and personalized tracking.
                 </p>
 
-              <!--  <a href="/register"
-                   class="btn btn-success btn-lg me-2">
-                    Create an Account
-                </a>-->
 
-                <a href="#services"
-                   class="btn btn-outline-success btn-lg">
-                    Explore Services
-                </a>
                 <a href="${pageContext.request.contextPath}/register"
    class="btn btn-success btn-lg me-2">
     Create an Account
@@ -127,9 +119,9 @@
     </div>
 </section>
 
-
+<!--
 <!-- SECTION 2: JOURNEY -->
-
+<!--
 <section class="container mc-section">
 
     <div class="text-center mb-4">
@@ -213,9 +205,9 @@
 
 </section>
 
-
+ -->
 <!-- SECTION 3: SERVICES -->
-
+<!-- 
 <section class="mc-services mc-section" id="services">
 
     <div class="container">
@@ -307,7 +299,7 @@
     </div>
 
 </section>
-
+ -->
 
 <!-- SECTION 4: WHY MOTHERCARE -->
 

@@ -442,22 +442,28 @@
     position: absolute;
     top: 260px;
     left: 0;
-    width: 100%;
+    width: max-content;
+
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    animation: loginBabyScroll 25s linear infinite;
+    flex-direction: row;
+    gap: 0;
+
+    animation: loginBabyHorizontalScroll 25s linear infinite;
 }
+
+
 
 .login-baby-track {
     display: flex;
-    justify-content: center;
+    flex-direction: row;
+    flex-shrink: 0;
+    width: max-content;
     gap: 15px;
-    padding: 0 15px;
+    padding: 0 8px;
 }
-
 .login-baby-track img {
-    width: 42%;
+    flex: 0 0 190px;
+    width: 190px;
     height: 175px;
     object-fit: cover;
     border-radius: 16px;
@@ -473,27 +479,20 @@
         transform: translateY(0);
     }
     to {
-        transform: translateY(calc(-100% - 16px));
+         transform: translateX(-50%);
     }
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 900px) {
-
-    .login-wrapper {
-        grid-template-columns: 1fr;
-        margin: 20px;
-    }
-
-    .login-panel {
-        padding: 45px 30px;
-    }
-
-    .login-showcase {
-        min-height: 550px;
+@media (max-width: 576px) {
+    .baby-track img {
+        flex-basis: 155px;
+        width: 155px;
+        height: 145px;
     }
 }
+
 
 @media (max-width: 576px) {
 
@@ -1010,3 +1009,2693 @@
         padding: 23px;
     }
 }
+
+
+
+/* ==========================================
+   MOTHERCARE - FINAL COMMON LAYOUT FIX
+   ========================================== */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.mc-app-layout {
+    display: flex !important;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    background: #f5f8fc;
+}
+
+/* LEFT SIDEBAR */
+
+.mc-app-layout .mc-sidebar {
+    display: block;
+    width: 265px;
+    min-width: 265px;
+    max-width: 265px;
+    flex: 0 0 265px;
+    min-height: calc(100vh - 100px);
+    padding: 22px 16px;
+    background: #ffffff;
+    border-right: 1px solid #e3eaf2;
+    border-bottom: none;
+}
+
+/* SIDEBAR HEADER */
+
+.mc-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e3eaf2;
+}
+
+.mc-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mc-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #2463a6;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.mc-brand h5 {
+    margin: 0;
+    color: #194d85;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.mc-brand small {
+    display: block;
+    margin-top: 3px;
+    color: #718096;
+    font-size: 11px;
+}
+
+/* SIDEBAR MENU */
+
+.mc-menu-heading {
+    padding: 24px 10px 12px;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.mc-sidebar-menu {
+    display: block;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.mc-sidebar-menu li {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.mc-sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 45px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    color: #34465a;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.mc-sidebar-menu li a:hover,
+.mc-sidebar-menu li.active a {
+    background: #eaf3fc;
+    color: #194d85;
+}
+
+.mc-sidebar-menu li.active a {
+    font-weight: 700;
+}
+
+.mc-nav-icon {
+    width: 24px;
+    text-align: center;
+    color: #2463a6;
+    font-size: 19px;
+}
+
+/* SIDEBAR NOTE */
+
+.mc-sidebar-note {
+    margin-top: 30px;
+    padding: 15px;
+    border: 1px solid #dceafa;
+    border-radius: 10px;
+    background: #f3f8fe;
+}
+
+.mc-sidebar-note strong {
+    color: #194d85;
+    font-size: 13px;
+}
+
+.mc-sidebar-note p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* MAIN CONTENT - IMPORTANT */
+
+.mc-app-layout > .mc-main-content {
+    display: block;
+    flex: 1 1 auto;
+    width: calc(100% - 265px);
+    min-width: 0;
+    padding: 28px;
+    background: #f5f8fc;
+}
+
+/* DASHBOARD WELCOME */
+
+.mc-welcome-card {
+    width: 100%;
+    padding: 30px;
+    margin-bottom: 26px;
+    border: 1px solid #dceafa;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #eaf3fc, #ffffff);
+}
+
+.mc-welcome-label {
+    color: #2463a6;
+}
+
+.mc-welcome-card h2 {
+    color: #194d85;
+}
+
+.mc-welcome-card p {
+    color: #65758b;
+}
+
+/* DASHBOARD SECTIONS */
+
+.mc-dashboard-section {
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.mc-section-heading h4 {
+    color: #194d85;
+}
+
+.mc-info-card,
+.mc-progress-card {
+    border: 1px solid #e3eaf2;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+/* DESKTOP: KEEP SIDEBAR OPEN */
+
+@media (min-width: 992px) {
+
+    .mc-sidebar-toggle {
+        display: none;
+    }
+
+    .mc-sidebar-content.collapse {
+        display: block !important;
+        height: auto !important;
+        visibility: visible !important;
+    }
+
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 991.98px) {
+
+    .mc-app-layout {
+        flex-direction: column;
+    }
+
+    .mc-app-layout .mc-sidebar {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        min-height: auto;
+        flex: 0 0 auto;
+        padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1px solid #e3eaf2;
+    }
+
+    .mc-sidebar-header {
+        padding-bottom: 8px;
+        border-bottom: none;
+    }
+
+    .mc-sidebar-toggle {
+        display: block;
+    }
+
+    .mc-app-layout > .mc-main-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 575.98px) {
+
+    .mc-app-layout > .mc-main-content {
+        padding: 14px;
+    }
+
+    .mc-welcome-card {
+        padding: 20px;
+    }
+
+}
+
+
+
+/* ==========================================
+   MOTHERCARE - NUTRITION MODULE
+========================================== */
+
+.mc-nutrition-page {
+    max-width: 1500px;
+    padding-top: 10px;
+    padding-bottom: 35px;
+}
+
+/* HERO */
+
+.mc-nutrition-hero {
+    padding: 35px;
+    margin-bottom: 30px;
+    border: 1px solid #dceafa;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #eaf3fc, #ffffff);
+}
+
+.mc-nutrition-eyebrow {
+    color: #2463a6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.mc-nutrition-hero h2 {
+    margin: 12px 0;
+    color: #194d85;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.mc-nutrition-hero p {
+    max-width: 650px;
+    color: #65758b;
+    line-height: 1.7;
+}
+
+.mc-nutrition-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.mc-nutrition-tags span {
+    padding: 7px 13px;
+    border: 1px solid #dceafa;
+    border-radius: 20px;
+    background: #ffffff;
+    color: #2463a6;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* SECTION */
+
+.mc-nutrition-section {
+    margin-bottom: 38px;
+    scroll-margin-top: 25px;
+}
+
+.mc-nutrition-section > h4 {
+    margin-bottom: 8px;
+    color: #194d85;
+    font-weight: 750;
+}
+
+.mc-nutrition-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.mc-nutrition-section-heading h3 {
+    margin: 8px 0;
+    color: #194d85;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.mc-nutrition-section-heading p {
+    margin-bottom: 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.mc-nutrition-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #eaf3fc;
+    font-size: 29px;
+}
+
+/* NAVIGATION CARDS */
+
+.mc-nutrition-navigation-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    height: 100%;
+    padding: 22px;
+    border: 1px solid #e3eaf2;
+    border-radius: 13px;
+    background: #ffffff;
+    color: inherit;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.mc-nutrition-navigation-card:hover {
+    border-color: #a9c9ed;
+    background: #f8fbff;
+    transform: translateY(-2px);
+}
+
+.mc-nutrition-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eaf3fc;
+    font-size: 25px;
+}
+
+.mc-nutrition-navigation-card h5 {
+    color: #194d85;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.mc-nutrition-navigation-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mc-nutrition-navigation-card span {
+    color: #2463a6;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* PREGNANCY FOOD CARDS */
+
+.mc-nutrition-card {
+    height: 100%;
+    padding: 22px;
+    border: 1px solid #e3eaf2;
+    border-radius: 13px;
+    background: #ffffff;
+    transition: 0.2s ease;
+}
+
+.mc-nutrition-card:hover {
+    border-color: #a9c9ed;
+    box-shadow: 0 5px 18px rgba(36, 99, 166, 0.07);
+}
+
+.mc-food-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    background: #eaf3fc;
+    font-size: 25px;
+}
+
+.mc-nutrition-card h5 {
+    margin-bottom: 10px;
+    color: #194d85;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.mc-nutrition-card > p {
+    min-height: 65px;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mc-food-examples {
+    padding: 13px;
+    border-radius: 9px;
+    background: #f5f8fc;
+}
+
+.mc-food-examples strong {
+    color: #2463a6;
+    font-size: 12px;
+}
+
+.mc-food-examples p {
+    margin: 5px 0 0;
+    color: #65758b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FOOD SAFETY */
+
+.mc-food-safety-card {
+    padding: 23px;
+    margin-top: 23px;
+    border: 1px solid #f0dfb7;
+    border-radius: 13px;
+    background: #fffaf0;
+}
+
+.mc-food-safety-card h5 {
+    margin-bottom: 14px;
+    color: #805a16;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.mc-food-safety-card ul {
+    padding-left: 21px;
+    margin-bottom: 0;
+}
+
+.mc-food-safety-card li {
+    padding: 5px 0;
+    color: #65563c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* BABY AGE CARDS */
+
+.mc-baby-age-heading {
+    margin-bottom: 15px;
+    color: #194d85;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.mc-baby-age-card {
+    height: 100%;
+    padding: 23px;
+    border: 1px solid #e3eaf2;
+    border-radius: 13px;
+    background: #ffffff;
+}
+
+.mc-baby-age-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.mc-age-badge {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eaf3fc;
+    color: #2463a6;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.mc-baby-icon {
+    font-size: 28px;
+}
+
+.mc-baby-age-card h5 {
+    margin-bottom: 10px;
+    color: #194d85;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.mc-baby-age-card > p {
+    min-height: 65px;
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mc-baby-age-card h6 {
+    margin-top: 18px;
+    color: #2463a6;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.mc-baby-age-card ul {
+    padding-left: 19px;
+    margin-bottom: 15px;
+}
+
+.mc-baby-age-card li {
+    padding: 5px 0;
+    color: #65758b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mc-baby-frequency {
+    padding: 12px;
+    border-radius: 9px;
+    background: #f3f8fe;
+    color: #194d85;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+.mc-baby-safety {
+    border-color: #f0dfb7;
+}
+
+/* DISCLAIMER */
+
+.mc-nutrition-disclaimer {
+    padding: 20px;
+    border: 1px solid #dceafa;
+    border-radius: 12px;
+    background: #f3f8fe;
+}
+
+.mc-nutrition-disclaimer strong {
+    color: #194d85;
+    font-size: 14px;
+}
+
+.mc-nutrition-disclaimer p {
+    margin: 9px 0 0;
+    color: #65758b;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767.98px) {
+
+    .mc-nutrition-hero {
+        padding: 23px;
+    }
+
+    .mc-nutrition-hero h2 {
+        font-size: 23px;
+    }
+
+    .mc-nutrition-section-heading h3 {
+        font-size: 20px;
+    }
+
+    .mc-nutrition-navigation-card {
+        padding: 17px;
+    }
+
+    .mc-nutrition-card,
+    .mc-baby-age-card {
+        padding: 18px;
+    }
+
+    .mc-nutrition-card > p,
+    .mc-baby-age-card > p {
+        min-height: auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .mc-nutrition-hero {
+        padding: 18px;
+    }
+
+    .mc-nutrition-heading-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 23px;
+    }
+
+    .mc-nutrition-section-heading h3 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* ==========================================
+   PROFILE UPDATE - RED BUTTONS
+========================================== */
+
+.mc-profile-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #e9eef5;
+}
+
+.mc-profile-cancel-btn,
+.mc-profile-save-btn {
+    min-width: 125px;
+    padding: 11px 22px !important;
+    border: 1px solid #dc3545 !important;
+    border-radius: 7px !important;
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none !important;
+    transition: background-color 0.2s ease;
+}
+
+.mc-profile-cancel-btn:hover,
+.mc-profile-save-btn:hover {
+    border-color: #b02a37 !important;
+    background-color: #b02a37 !important;
+    color: #ffffff !important;
+}
+
+.mc-profile-cancel-btn:focus,
+.mc-profile-save-btn:focus {
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.2) !important;
+}
+.mc-profile-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+
+/* ==========================================
+   MOTHERCARE - PREGNANCY CARE
+========================================== */
+
+.mc-pregnancy-care {
+    width: 100%;
+    max-width: 1450px;
+    padding: 25px;
+    margin: 0 auto;
+    background: #f5f8fc;
+}
+
+/* HEADER */
+
+.mc-care-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #dceafa;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #eaf3fc, #ffffff);
+}
+
+.mc-care-eyebrow {
+    color: #2463a6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.mc-care-header h2 {
+    margin: 9px 0;
+    color: #194d85;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.mc-care-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.mc-care-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #2463a6;
+    font-size: 35px;
+}
+
+/* SECTION HEADINGS */
+
+.mc-care-section-heading {
+    margin-bottom: 18px;
+}
+
+.mc-care-section-heading h4 {
+    margin-bottom: 7px;
+    color: #194d85;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.mc-care-section-heading p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+/* NO PROFILE */
+
+.mc-care-no-profile {
+    padding: 28px;
+    margin-bottom: 25px;
+    border: 1px solid #dceafa;
+    border-radius: 13px;
+    background: #ffffff;
+}
+
+.mc-care-no-profile h4 {
+    color: #194d85;
+    font-weight: 750;
+}
+
+.mc-care-no-profile p {
+    color: #718096;
+    line-height: 1.7;
+}
+
+/* PRIMARY BUTTON */
+
+.mc-care-primary-btn {
+    padding: 10px 20px;
+    border: 1px solid #2463a6;
+    border-radius: 8px;
+    background: #2463a6;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mc-care-primary-btn:hover {
+    border-color: #194d85;
+    background: #194d85;
+    color: #ffffff;
+}
+
+/* OVERVIEW */
+
+.mc-care-overview {
+    margin-bottom: 30px;
+}
+
+.mc-care-stat-card {
+    height: 100%;
+    padding: 20px;
+    border: 1px solid #e0e9f3;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.mc-care-stat-card span {
+    display: block;
+    color: #718096;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.mc-care-stat-card strong {
+    display: block;
+    margin: 10px 0 5px;
+    color: #2463a6;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.mc-care-stat-card small {
+    color: #8795a5;
+    font-size: 11px;
+}
+
+.mc-care-due-date {
+    padding: 16px 19px;
+    margin-top: 15px;
+    border: 1px solid #dceafa;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #34465a;
+    font-size: 14px;
+}
+
+.mc-care-due-date small {
+    display: block;
+    margin-top: 6px;
+    color: #718096;
+    font-size: 11px;
+}
+
+/* WEEK SELECTOR */
+
+.mc-care-week-section {
+    margin-bottom: 30px;
+}
+
+.mc-care-week-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.mc-care-week-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #526477;
+    font-size: 12px;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.mc-care-week-link:hover {
+    border-color: #2463a6;
+    background: #eaf3fc;
+    color: #194d85;
+}
+
+.mc-care-week-link.active {
+    border-color: #2463a6;
+    background: #2463a6;
+    color: #ffffff;
+}
+
+.mc-care-week-link.current:not(.active) {
+    border-color: #4d9a79;
+    background: #e8f5ef;
+    color: #267451;
+}
+
+/* WEEK CONTENT */
+
+.mc-care-content-section {
+    margin-bottom: 30px;
+}
+
+.mc-care-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mc-care-info-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e0e9f3;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.mc-care-info-card h5 {
+    margin-bottom: 12px;
+    color: #194d85;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.mc-care-content-text {
+    margin-bottom: 0;
+    color: #526477;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.mc-care-warning-card {
+    padding: 21px;
+    margin-top: 16px;
+    border: 1px solid #f2d2d2;
+    border-radius: 12px;
+    background: #fff8f8;
+}
+
+.mc-care-warning-card h5 {
+    color: #a52e36;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.mc-care-empty-content {
+    padding: 35px 20px;
+    border: 1px dashed #c9d9eb;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.mc-care-empty-content h5 {
+    color: #194d85;
+    font-weight: 750;
+}
+
+.mc-care-empty-content p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+/* SYMPTOM TRACKER */
+
+.mc-care-symptom-section {
+    margin-top: 30px;
+}
+
+.mc-care-symptom-card,
+.mc-care-history-card {
+    padding: 23px;
+    border: 1px solid #e0e9f3;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.mc-care-symptom-card .form-label {
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.mc-care-symptom-card .form-control,
+.mc-care-symptom-card .form-select {
+    min-height: 43px;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.mc-care-symptom-card .form-control:focus,
+.mc-care-symptom-card .form-select:focus {
+    border-color: #75a9df;
+    box-shadow: 0 0 0 3px rgba(36, 99, 166, 0.10);
+}
+
+.mc-care-history-card {
+    margin-top: 20px;
+}
+
+.mc-care-history-card h5 {
+    margin-bottom: 17px;
+    color: #194d85;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.mc-care-history-card th {
+    color: #526477;
+    font-size: 12px;
+}
+
+.mc-care-history-card td {
+    color: #526477;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* DISCLAIMER */
+
+.mc-care-disclaimer {
+    padding: 18px 20px;
+    margin-top: 25px;
+    border: 1px solid #e0e9f3;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.mc-care-disclaimer strong {
+    color: #194d85;
+    font-size: 13px;
+}
+
+.mc-care-disclaimer p {
+    margin: 7px 0 0;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .mc-care-week-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .mc-pregnancy-care {
+        padding: 15px;
+    }
+
+    .mc-care-header {
+        padding: 20px;
+    }
+
+    .mc-care-header h2 {
+        font-size: 23px;
+    }
+
+    .mc-care-week-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .mc-care-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-care-stat-card {
+        padding: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .mc-care-week-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mc-care-header-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 27px;
+    }
+
+    .mc-care-symptom-card,
+    .mc-care-history-card {
+        padding: 16px;
+    }
+
+}
+
+/* ==========================================
+   PREGNANCY CARE - DAY WISE FOOD SCHEDULE
+========================================== */
+
+.mc-food-schedule-section {
+    margin-top: 30px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e5edf5;
+    border-radius: 14px;
+}
+
+.mc-food-day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.mc-food-day-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 8px;
+    color: #315b83;
+    background: #f4f8fc;
+    border: 1px solid #dce8f3;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.mc-food-day-link:hover {
+    color: #ffffff;
+    background: #367eb8;
+    border-color: #367eb8;
+}
+
+.mc-food-day-link.active {
+    color: #ffffff;
+    background: #246ca5;
+    border-color: #246ca5;
+}
+
+.mc-food-selected-day {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f8fbfe;
+    border: 1px solid #e2ebf4;
+    border-radius: 12px;
+}
+
+.mc-food-day-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.mc-food-day-heading span:first-child {
+    color: #6b849b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mc-food-day-heading h5 {
+    margin: 5px 0 0;
+    color: #244c70;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.mc-food-week-label {
+    padding: 7px 12px;
+    color: #246ca5;
+    background: #e8f2fb;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.mc-food-day-description {
+    color: #62758a;
+    margin-bottom: 18px;
+}
+
+.mc-food-meal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.mc-food-meal-card {
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e2ebf3;
+    border-radius: 10px;
+}
+
+.mc-food-meal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.mc-food-meal-type {
+    color: #286da5;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mc-food-meal-time {
+    color: #62758a;
+    font-size: 12px;
+}
+
+.mc-food-meal-card h6 {
+    margin-bottom: 9px;
+    color: #263f58;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.mc-food-meal-card p {
+    margin-bottom: 0;
+    color: #637487;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mc-food-benefit {
+    margin-top: 14px;
+    padding: 12px;
+    background: #f2f7fb;
+    border-radius: 7px;
+}
+
+.mc-food-benefit strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #315f83;
+    font-size: 12px;
+}
+
+.mc-food-empty-card {
+    margin-top: 18px;
+    padding: 25px;
+    text-align: center;
+    background: #f7fafd;
+    border: 1px dashed #cbdbea;
+    border-radius: 10px;
+}
+
+.mc-food-empty-card h5 {
+    color: #315b83;
+    font-size: 17px;
+}
+
+.mc-food-empty-card p {
+    margin-bottom: 5px;
+    color: #718195;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+
+    .mc-food-day-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .mc-food-meal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-food-day-heading {
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .mc-food-schedule-section {
+        padding: 14px;
+    }
+
+    .mc-food-day-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mc-food-day-link {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   PREGNANCY WEEKLY FOOD HIGHLIGHTS
+========================================= */
+
+.mc-food-highlights {
+    margin: 28px 0;
+}
+
+.mc-food-highlight-heading {
+    margin-bottom: 18px;
+}
+
+.mc-food-highlight-heading > span {
+    color: #2875b9;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.mc-food-highlight-heading h4 {
+    color: #183b5b;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+.mc-food-highlight-heading p {
+    color: #6b7b8c;
+    margin-bottom: 0;
+}
+
+.mc-food-highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mc-food-highlight-card {
+    background: #ffffff;
+    border: 1px solid #e5edf4;
+    border-left: 4px solid #75a9d6;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(35, 67, 95, 0.05);
+}
+
+.mc-food-highlight-card h5 {
+    color: #244663;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.mc-food-highlight-card p {
+    color: #5e6e7d;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    white-space: pre-line;
+}
+
+.mc-food-highlight-icon {
+    font-size: 25px;
+}
+
+.mc-food-highlight-card.recommended {
+    border-left-color: #479b75;
+}
+
+.mc-food-highlight-card.fruits {
+    border-left-color: #e99b55;
+}
+
+.mc-food-highlight-card.vegetables {
+    border-left-color: #55a77c;
+}
+
+.mc-food-highlight-card.nutrients {
+    border-left-color: #6397d1;
+}
+
+.mc-food-highlight-card.avoid {
+    border-left-color: #d66d6d;
+    background: #fffafa;
+}
+
+@media (max-width: 767px) {
+    .mc-food-highlight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-food-highlight-card {
+        padding: 16px;
+    }
+}
+
+
+
+/* =========================================
+   PREGNANCY PROFILE SIDEBAR MENU
+========================================= */
+
+.mc-sidebar-menu .mc-menu-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mc-sidebar-menu .mc-menu-item-content strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mc-sidebar-menu .mc-menu-item-content small {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #7b8794;
+}
+
+.mc-sidebar-menu li.active .mc-menu-item-content small {
+    color: #52749a;
+}
+
+
+
+/* ==========================================
+   MOTHERCARE DASHBOARD - QUICK ACCESS BUTTONS
+========================================== */
+
+.mc-quick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Quick Access Button */
+
+.mc-quick-card .mc-card-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 12px;
+    padding: 10px 20px;
+
+    background: linear-gradient(135deg, #2878C8, #185A9D);
+    color: #ffffff !important;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+
+    border: none;
+    border-radius: 8px;
+
+    box-shadow: 0 3px 9px rgba(40, 120, 200, 0.16);
+
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover Effect */
+
+.mc-quick-card .mc-card-link:hover {
+    background: linear-gradient(135deg, #185A9D, #104579);
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 14px rgba(40, 120, 200, 0.25);
+}
+
+/* Click Effect */
+
+.mc-quick-card .mc-card-link:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(40, 120, 200, 0.15);
+}
+
+/* Keyboard Accessibility */
+
+.mc-quick-card .mc-card-link:focus-visible {
+    outline: 3px solid #9CC9F5;
+    outline-offset: 3px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+
+    .mc-quick-card .mc-card-link {
+        width: 100%;
+        padding: 11px 15px;
+        text-align: center;
+    }
+}
+
+
+
+/* =====================================
+   MOTHERCARE ADMIN PAGES
+===================================== */
+
+.mc-admin-page {
+    color: #29435d;
+}
+
+.mc-admin-page .card {
+    border-radius: 14px;
+}
+
+.mc-admin-page .form-control,
+.mc-admin-page .form-select {
+    border-radius: 8px;
+    padding: 11px 12px;
+}
+
+.mc-admin-page .btn {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.mc-admin-page .table th {
+    color: #315c83;
+    background: #f3f7fc;
+    white-space: nowrap;
+}
+
+.mc-admin-page .table td {
+    vertical-align: middle;
+}
+
+.mc-admin-page .table tbody tr:hover {
+    background: #f8fbff;
+}
+
+
+
+/* ======================================
+   PREGNANCY FOOD SELECTION
+====================================== */
+
+.mc-food-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #dce6f0;
+    border-radius: 10px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mc-food-option:hover {
+    border-color: #2878b8;
+    background: #f0f7ff;
+}
+
+.mc-food-option:has(input:checked) {
+    background: #eaf4ff;
+    border-color: #2878b8;
+}
+
+.mc-food-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #2878b8;
+    flex-shrink: 0;
+}
+
+.mc-food-option span {
+    font-size: 14px;
+    color: #29435d;
+}
+
+.mc-food-avoid-card {
+    padding: 20px;
+    border: 1px solid #f4b7b7;
+    border-left: 4px solid #dc3545;
+    border-radius: 12px;
+    background: #fff1f1;
+    color: #a12626;
+}
+
+.mc-food-avoid-card h5 {
+    color: #b42318;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.mc-food-avoid-card li {
+    margin-bottom: 8px;
+}
+
+.mc-food-avoid-card small {
+    color: #922b21;
+}
+
+@media (max-width: 768px) {
+
+    .mc-food-meal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   PREGNANCY SELECTED FOOD TRACKER
+========================================== */
+
+.mc-selected-food-section {
+
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 24px;
+
+    background: #f5f9fd;
+    border: 1px solid #dce7f1;
+    border-radius: 14px;
+
+    scroll-margin-top: 90px;
+}
+
+.mc-selected-food-header h4 {
+
+    color: #214f78;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.mc-selected-food-header p {
+
+    color: #60758b;
+    font-size: 14px;
+}
+
+.mc-food-progress-card {
+
+    background: #ffffff;
+    padding: 20px;
+    border: 1px solid #dce7f1;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.mc-food-progress-heading {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.mc-food-progress-heading h5 {
+
+    color: #244d72;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.mc-food-progress-heading p {
+
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+.mc-food-percentage {
+
+    color: #2878b8;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.mc-food-progress-track {
+
+    width: 100%;
+    height: 12px;
+    background: #e2eaf2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.mc-food-progress-fill {
+
+    height: 100%;
+    background: #2878b8;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.mc-food-progress-card small {
+
+    display: block;
+    color: #718096;
+    margin-top: 10px;
+}
+
+/* WEEKLY DAYS */
+
+.mc-food-tracking-days {
+
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.mc-tracking-day {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 5px;
+    background: #ffffff;
+    border: 1px solid #dce7f1;
+    border-radius: 10px;
+
+    text-decoration: none;
+    color: #24547d;
+    font-size: 12px;
+}
+
+.mc-tracking-day span {
+
+    font-size: 18px;
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.mc-tracking-day.active {
+
+    background: #2878b8;
+    border-color: #2878b8;
+    color: #ffffff;
+}
+
+.mc-tracking-day.day-completed:not(.active) {
+
+    background: #edf8ef;
+    border-color: #8bc99c;
+    color: #24713b;
+}
+
+/* SELECTED FOOD ROW */
+
+.mc-selected-food-row {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 16px;
+    margin-bottom: 10px;
+
+    background: #ffffff;
+    border: 1px solid #dce7f1;
+    border-radius: 10px;
+}
+
+.mc-selected-food-details {
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mc-selected-food-details small {
+
+    color: #2878b8;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mc-selected-food-name {
+
+    color: #29435d;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.mc-food-status {
+
+    color: #687b8e;
+    font-size: 12px;
+}
+
+/* COMPLETED FOOD */
+
+.mc-selected-food-row.food-completed {
+
+    background: #f1f9f2;
+    border-color: #c4e2ca;
+}
+
+.food-completed .mc-selected-food-name {
+
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: #55715c;
+}
+
+.food-completed .mc-food-status {
+
+    color: #24713b;
+    font-weight: 600;
+}
+
+/* WEEKLY FOOD HISTORY */
+
+.mc-weekly-food-history {
+
+    background: #ffffff;
+    border: 1px solid #dce7f1;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 20px;
+}
+
+.mc-weekly-food-history summary {
+
+    color: #24547d;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .mc-selected-food-section {
+
+        padding: 15px;
+    }
+
+    .mc-food-tracking-days {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mc-selected-food-row {
+
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==========================================
+   WEEKLY FOOD HISTORY - DATE AND ACTION
+========================================== */
+
+.mc-tracking-date {
+
+    font-size: 11px;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+.mc-week-history-heading {
+
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.mc-week-history-heading h5 {
+
+    color: #24547d;
+    font-weight: 600;
+}
+
+.mc-week-history-heading p {
+
+    color: #718096;
+    font-size: 13px;
+}
+
+/* DATE FILTER */
+
+.mc-history-filter {
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.mc-history-filter label {
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #24547d;
+}
+
+.mc-history-filter select {
+
+    width: 300px;
+    max-width: 100%;
+    border: 1px solid #cbdbea;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* FOOD HISTORY TABLE */
+
+.mc-food-history-table {
+
+    width: 100%;
+    min-width: 1050px;
+    font-size: 13px;
+    border-collapse: collapse;
+}
+
+.mc-food-history-table thead th {
+
+    background: #edf4fb;
+    color: #24547d;
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.mc-food-history-table tbody td {
+
+    padding: 14px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mc-food-history-table tbody tr:hover {
+
+    background: #f5f9fd;
+}
+
+.mc-history-date {
+
+    color: #52677d;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* COMPLETION STATUS */
+
+.mc-history-status {
+
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mc-history-status.completed {
+
+    background: #e8f5e9;
+    color: #237a3b;
+}
+
+.mc-history-status.pending {
+
+    background: #fff4df;
+    color: #9a6500;
+}
+
+/* COMPLETED FOOD STRIKETHROUGH */
+
+.mc-food-history-row.food-completed
+.mc-selected-food-name {
+
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    color: #55715c;
+}
+
+/* ACTION BUTTONS */
+
+.mc-history-action-form {
+
+    margin: 0;
+}
+
+.mc-history-action-btn {
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mc-history-action-btn.complete-btn {
+
+    background: #ffffff;
+    border-color: #2878b8;
+    color: #2878b8;
+}
+
+.mc-history-action-btn.complete-btn:hover {
+
+    background: #2878b8;
+    color: #ffffff;
+}
+
+.mc-history-action-btn.undo-btn {
+
+    background: #ffffff;
+    border-color: #dc3545;
+    color: #dc3545;
+}
+
+.mc-history-action-btn.undo-btn:hover {
+
+    background: #dc3545;
+    color: #ffffff;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .mc-history-filter {
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mc-history-filter select {
+
+        width: 100%;
+    }
+
+    .mc-food-history-table {
+
+        font-size: 12px;
+    }
+}
+
+
+/* ==========================================
+   PHASE 2 - PREGNANCY COMPLETION
+========================================== */
+
+.mc-delivery-card,
+.mc-delivery-success,
+.mc-delivery-reminder {
+
+    background: #ffffff;
+    border: 1px solid #d9e7f3;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 24px 0;
+    box-shadow: 0 4px 15px rgba(36, 84, 125, 0.05);
+}
+
+.mc-delivery-eyebrow {
+
+    display: block;
+    color: #2878b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.mc-delivery-card h4,
+.mc-delivery-card h5,
+.mc-delivery-success h2,
+.mc-delivery-reminder h5 {
+
+    color: #24547d;
+    font-weight: 600;
+}
+
+.mc-delivery-card p,
+.mc-delivery-success p,
+.mc-delivery-reminder p {
+
+    color: #52677d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* DELIVERY INFORMATION */
+
+.mc-delivery-info {
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.mc-delivery-info > div {
+
+    background: #f2f7fc;
+    border: 1px solid #e0ebf5;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.mc-delivery-info small {
+
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.mc-delivery-info strong {
+
+    display: block;
+    color: #24547d;
+    font-size: 15px;
+}
+
+/* DELIVERY WISHES */
+
+.mc-delivery-wishes {
+
+    background: #eef6fd;
+    border-left: 4px solid #2878b8;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.mc-delivery-wishes p {
+
+    margin-bottom: 0;
+}
+
+/* STATUS COLORS */
+
+.mc-status-active {
+
+    color: #237a3b !important;
+    font-weight: 600;
+}
+
+.mc-status-inactive {
+
+    color: #64748b !important;
+    font-weight: 600;
+}
+
+.mc-status-delivered {
+
+    color: #237a3b !important;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+.mc-delivery-button {
+
+    display: inline-block;
+    background: #2878b8;
+    color: #ffffff;
+    border: 1px solid #2878b8;
+    border-radius: 8px;
+    padding: 11px 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mc-delivery-button:hover {
+
+    background: #205f91;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.mc-delivery-outline-button {
+
+    display: inline-block;
+    background: #ffffff;
+    color: #2878b8;
+    border: 1px solid #2878b8;
+    border-radius: 8px;
+    padding: 11px 20px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mc-delivery-outline-button:hover {
+
+    background: #eef6fd;
+    color: #24547d;
+}
+
+.mc-delivery-note {
+
+    margin-top: 15px;
+    font-size: 12px !important;
+}
+
+.mc-delivery-success {
+
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #eef6fd
+    );
+}
+
+.mc-delivery-actions {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.mc-delivery-reminder {
+
+    background: #eef6fd;
+    border-left: 4px solid #2878b8;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .mc-delivery-card,
+    .mc-delivery-success,
+    .mc-delivery-reminder {
+
+        padding: 16px;
+    }
+
+    .mc-delivery-info {
+
+        grid-template-columns: 1fr;
+    }
+
+    .mc-delivery-actions {
+
+        flex-direction: column;
+    }
+
+    .mc-delivery-button,
+    .mc-delivery-outline-button {
+
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* =========================================
+   MOTHERCARE ADMIN DASHBOARD
+========================================= */
+
+.mc-admin-dashboard {
+    padding: 24px;
+    background: #f5f8fc;
+    color: #263b53;
+    min-height: 100vh;
+}
+
+.mc-admin-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(
+        120deg, #e6f1ff, #f3f7fc
+    );
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.mc-admin-eyebrow {
+    color: #2479c6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.mc-admin-welcome h2 {
+    color: #174f89;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.mc-admin-welcome p {
+    color: #64748b;
+    margin: 0;
+}
+
+.mc-admin-welcome-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 18px;
+    background: #2479c6;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+
+/* STATISTICS */
+
+.mc-admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.mc-admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #e0eaf4;
+    border-left: 4px solid #2479c6;
+    border-radius: 13px;
+    padding: 20px;
+    color: #263b53;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+a.mc-admin-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(25, 60, 100, 0.09);
+}
+
+.mc-admin-stat-card span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.mc-admin-stat-card strong {
+    font-size: 32px;
+    margin: 10px 0;
+    color: #2479c6;
+}
+
+.mc-admin-stat-card small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.mc-admin-green {
+    border-left-color: #23845f;
+}
+
+.mc-admin-green strong {
+    color: #23845f;
+}
+
+.mc-admin-red {
+    border-left-color: #c94c4c;
+}
+
+.mc-admin-red strong {
+    color: #c94c4c;
+}
+
+.mc-admin-purple {
+    border-left-color: #7855b5;
+}
+
+.mc-admin-purple strong {
+    color: #7855b5;
+}
+
+
+/* COMMON PANELS */
+
+.mc-admin-panel {
+    background: #ffffff;
+    border: 1px solid #e0eaf4;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.mc-admin-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.mc-admin-panel-heading h4 {
+    color: #174f89;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.mc-admin-panel-heading p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+.mc-admin-result-count {
+    color: #2479c6;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* SEARCH AND FILTER */
+
+.mc-admin-filter-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.mc-admin-search-field {
+    flex: 1;
+    min-width: 180px;
+}
+
+.mc-admin-status-field {
+    min-width: 170px;
+}
+
+.mc-admin-filter-form label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #44566c;
+}
+
+.mc-admin-filter-form input,
+.mc-admin-filter-form select {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #d6e2ef;
+    border-radius: 8px;
+    background: #f9fbfd;
+    color: #263b53;
+    font-size: 13px;
+}
+
+.mc-admin-filter-form input:focus,
+.mc-admin-filter-form select:focus {
+    outline: 2px solid #8bbceb;
+    outline-offset: 1px;
+}
+
+.mc-admin-primary-btn,
+.mc-admin-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.mc-admin-primary-btn {
+    background: #2479c6;
+    border: 1px solid #2479c6;
+    color: #ffffff;
+}
+
+.mc-admin-primary-btn:hover {
+    background: #175e9e;
+}
+
+.mc-admin-reset-btn {
+    background: #ffffff;
+    border: 1px solid #d6e2ef;
+    color: #52677e;
+}
+
+
+/* CUSTOMER TABLE */
+
+.mc-admin-table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.mc-admin-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.mc-admin-table th {
+    background: #eef4fb;
+    color: #174f89;
+    padding: 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.mc-admin-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid #e9eff5;
+    color: #44566c;
+    vertical-align: middle;
+}
+
+.mc-admin-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.mc-admin-status-active,
+.mc-admin-status-inactive {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mc-admin-status-active {
+    background: #e3f5eb;
+    color: #21744f;
+}
+
+.mc-admin-status-inactive {
+    background: #fdeaea;
+    color: #b73e3e;
+}
+
+.mc-admin-empty {
+    text-align: center;
+    padding: 30px !important;
+    color: #718096;
+}
+
+
+/* MANAGEMENT CARDS */
+
+.mc-admin-management-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mc-admin-management-card {
+    padding: 20px;
+    background: #f7faff;
+    border: 1px solid #e0eaf4;
+    border-radius: 12px;
+}
+
+.mc-admin-management-card h5 {
+    color: #174f89;
+    font-weight: 700;
+}
+
+.mc-admin-management-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mc-admin-pending {
+    display: inline-block;
+    color: #64748b;
+    background: #eaf0f6;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE ADMIN DASHBOARD */
+
+@media (max-width: 1100px) {
+
+    .mc-admin-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .mc-admin-dashboard {
+        padding: 12px;
+    }
+
+    .mc-admin-welcome,
+    .mc-admin-panel {
+        padding: 16px;
+    }
+
+    .mc-admin-welcome h2 {
+        font-size: 21px;
+    }
+
+    .mc-admin-welcome-icon {
+        display: none;
+    }
+
+    .mc-admin-stat-grid,
+    .mc-admin-management-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mc-admin-search-field,
+    .mc-admin-status-field {
+        width: 100%;
+    }
+
+    .mc-admin-primary-btn,
+    .mc-admin-reset-btn {
+        flex: 1;
+    }
+}
+
+

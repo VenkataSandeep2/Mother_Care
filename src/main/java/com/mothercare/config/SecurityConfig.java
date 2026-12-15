@@ -4,9 +4,16 @@ import jakarta.servlet.DispatcherType;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.crypto.password.PasswordEncoder;
+
+import org.springframework.security.authentication.dao
+        .DaoAuthenticationProvider;
+
+import org.springframework.security.config.annotation.web
+        .builders.HttpSecurity;
+
+import org.springframework.security.crypto.password
+        .PasswordEncoder;
+
 import org.springframework.security.web.SecurityFilterChain;
 
 import com.mothercare.security.CustomUserDetailsService;
@@ -15,60 +22,73 @@ import com.mothercare.security.CustomUserDetailsService;
 public class SecurityConfig {
 
     @Bean
-    public DaoAuthenticationProvider authenticationProvider(CustomUserDetailsService userDetailsService,PasswordEncoder passwordEncoder) 
-    {
+    public DaoAuthenticationProvider authenticationProvider(
+            CustomUserDetailsService userDetailsService,
+            PasswordEncoder passwordEncoder) {
 
-        DaoAuthenticationProvider provider =new DaoAuthenticationProvider(userDetailsService);
-
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
         provider.setPasswordEncoder(passwordEncoder);
-
         return provider;
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            DaoAuthenticationProvider authenticationProvider)
+    public SecurityFilterChain securityFilterChain( HttpSecurity http, DaoAuthenticationProvider authenticationProvider)
             throws Exception 
     {
 
         http
+
             .authenticationProvider(authenticationProvider)
-
             .authorizeHttpRequests(auth -> auth
-
                 .dispatcherTypeMatchers(
-                    DispatcherType.FORWARD,
-                    DispatcherType.INCLUDE,
-                    DispatcherType.ERROR
-                ).permitAll()
+                        DispatcherType.FORWARD,
+                        DispatcherType.INCLUDE,
+                        DispatcherType.ERROR)
+                .permitAll()
+                .requestMatchers(
+                        "/",
+                        "/about",
+                        "/register",
+                        "/login",
+                        "/forgot-password",
+                        "/verify-security-answer",
+                        "/reset-password",
+                        "/css/**",
+                        "/js/**",
+                        "/images/**",
+                        "/uploads/nutrition/**",
+                        "/error")
+                .permitAll()
+
+                .requestMatchers("/admin", "/admin/**")
+                .hasRole("ADMIN")
 
                 .requestMatchers(
-                    "/",
-                    "/register",
-                    "/login",
-                    "/forgot-password",
-                    "/reset-password",
-                    "/css/**",
-                    "/js/**",
-                    "/images/**",
-                    "/error"
-                ).permitAll()
-
-                .requestMatchers("/dashboard").authenticated()
-
-                .anyRequest().authenticated()
+                        "/dashboard",
+                        "/pregnancy-care",
+                        "/pregnancy-care/**",
+                        "/pregnancy-profile",
+                        "/pregnancy-profile/**",
+                        "/nutrition",
+                        "/nutrition/**",
+                        "/physical-activity",
+                        "/physical-activity/**",
+                        "/profile",
+                        "/profile/**")
+                .hasRole("USER")
+                .anyRequest()
+                .authenticated()
             )
 
             .formLogin(form -> form
-            	    .loginPage("/login")
-            	    .loginProcessingUrl("/login")
-            	    .usernameParameter("username")
-            	    .passwordParameter("password")
-            	    .defaultSuccessUrl("/post-login", true)
-            	    .failureUrl("/login?error")
-            	    .permitAll()
-            	)
+                .loginPage("/login")
+                .loginProcessingUrl("/login")
+                .usernameParameter("username")
+                .passwordParameter("password")
+                .defaultSuccessUrl("/post-login", true)
+                .failureUrl("/login?error")
+                .permitAll()
+            )
 
             .logout(logout -> logout
                 .logoutUrl("/logout")
@@ -77,7 +97,6 @@ public class SecurityConfig {
                 .deleteCookies("JSESSIONID")
                 .permitAll()
             );
-
         return http.build();
     }
 }

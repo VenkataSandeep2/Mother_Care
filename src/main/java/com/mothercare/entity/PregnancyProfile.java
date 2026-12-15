@@ -44,6 +44,22 @@ public class PregnancyProfile
 
     @Column(name = "pregnancy_status",nullable = false, length = 20)
     private String pregnancyStatus = "ACTIVE";
+ // Actual delivery date
+
+    @Column(name = "actual_delivery_date")
+    private LocalDate actualDeliveryDate;
+
+
+    // Pregnancy outcome
+
+    @Column(name = "pregnancy_outcome", length = 30)
+    private String pregnancyOutcome;
+
+
+    // Pregnancy completion timestamp
+
+    @Column(name = "completed_at")
+    private LocalDateTime completedAt;
 
     
     @Column(name = "created_at",nullable = false, updatable = false)
@@ -114,7 +130,41 @@ public class PregnancyProfile
         this.pregnancyStatus = pregnancyStatus;
     }
 
-    public LocalDateTime getCreatedAt() {
+    
+    
+    public LocalDate getActualDeliveryDate() {
+		return actualDeliveryDate;
+	}
+
+	public void setActualDeliveryDate(LocalDate actualDeliveryDate) {
+		this.actualDeliveryDate = actualDeliveryDate;
+	}
+
+	public String getPregnancyOutcome() {
+		return pregnancyOutcome;
+	}
+
+	public void setPregnancyOutcome(String pregnancyOutcome) {
+		this.pregnancyOutcome = pregnancyOutcome;
+	}
+
+	public LocalDateTime getCompletedAt() {
+		return completedAt;
+	}
+
+	public void setCompletedAt(LocalDateTime completedAt) {
+		this.completedAt = completedAt;
+	}
+
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 

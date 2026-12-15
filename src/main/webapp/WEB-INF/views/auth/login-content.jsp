@@ -85,7 +85,7 @@
 
             <button type="submit"
                     class="login-button">
-                Sign In
+                Log In
             </button>
 
             <div class="login-divider">
@@ -160,8 +160,10 @@
                 <img src="${pageContext.request.contextPath}/images/baby-1.jpg" alt="">
                 <img src="${pageContext.request.contextPath}/images/baby-2.jpg" alt="">
                 <img src="${pageContext.request.contextPath}/images/baby-3.jpg" alt="">
+                <br>
                 <img src="${pageContext.request.contextPath}/images/baby-4.jpg" alt="">
-
+				<img src="${pageContext.request.contextPath}/images/baby-2.jpg" alt="">
+                <img src="${pageContext.request.contextPath}/images/baby-3.jpg" alt="">
             </div>
 
         </div>

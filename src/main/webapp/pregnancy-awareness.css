@@ -1,0 +1,277 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffafa;
+    color: #39333a;
+    line-height: 1.6;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: #ffffff;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #c45c82;
+}
+
+.header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+.header nav a:hover,
+.header nav a.active {
+    color: #c45c82;
+}
+
+/* Hero */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 65px 7%;
+    background: #fcebf1;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.tag {
+    color: #b34e75;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: #c45c82;
+}
+
+.hero p {
+    max-width: 540px;
+    color: #685e64;
+    margin-bottom: 25px;
+}
+
+.primary-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 7px;
+    background: #c45c82;
+    color: white;
+    text-decoration: none;
+}
+
+.primary-btn:hover {
+    background: #a9436b;
+}
+
+.hero-image {
+    flex: 1;
+    max-width: 480px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* General Sections */
+
+.section {
+    padding: 55px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    color: #b34e75;
+}
+
+.section-heading p {
+    color: #777;
+    margin-top: 7px;
+}
+
+/* Categories */
+
+.category-grid,
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category-card,
+.article-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: transform 0.2s ease;
+}
+
+.category-card:hover,
+.article-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img,
+.article-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    margin-bottom: 10px;
+    color: #493c43;
+}
+
+.card-content p {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.card-content a,
+.related-card a {
+    text-decoration: none;
+    color: #bd557d;
+    font-weight: bold;
+}
+
+/* Warning Signs */
+
+.warning-section {
+    padding: 55px 7%;
+    background: #fff1e9;
+}
+
+.warning-card {
+    max-width: 850px;
+    margin: auto;
+    background: #ffffff;
+    border-left: 5px solid #dc875a;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.warning-card h3 {
+    color: #a95336;
+    margin-bottom: 12px;
+}
+
+.warning-card p {
+    color: #655d58;
+    margin-bottom: 10px;
+}
+
+/* Related Articles */
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.related-card {
+    background: #ffffff;
+    border: 1px solid #f0dce4;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.related-card h3 {
+    margin-bottom: 10px;
+}
+
+.related-card p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    background: #493b43;
+    color: #ffffff;
+    padding: 22px;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .category-grid,
+    .article-grid,
+    .related-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

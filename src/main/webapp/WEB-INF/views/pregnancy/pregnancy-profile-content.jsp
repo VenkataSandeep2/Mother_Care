@@ -135,7 +135,111 @@
                 </div>
 
             </form:form>
+			
+<!-- ==========================================
+     PREGNANCY COMPLETION SECTION
+========================================== -->
 
+<c:forEach var="activeProfile"
+           items="${pregnancyProfiles}">
+
+    <c:if test="${activeProfile.pregnancyStatus eq 'ACTIVE'}">
+
+        <section class="mc-delivery-card">
+
+            <span class="mc-delivery-eyebrow">
+                PREGNANCY JOURNEY
+            </span>
+
+            <h4>Pregnancy Status Update</h4>
+
+            <div class="mc-delivery-info">
+
+                <div>
+                    <small>Pregnancy Status</small>
+
+                    <strong class="mc-status-active">
+                        Active
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Expected Delivery Date</small>
+
+                    <strong>
+                        <c:out value="${activeProfile.expectedDueDate}"/>
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="mc-delivery-wishes">
+
+                <h5>Wishing You a Safe Delivery</h5>
+
+                <p>
+                    Wishing you and your baby good health,
+                    happiness and a safe delivery.
+                </p>
+
+            </div>
+
+            <h5>Has your baby arrived?</h5>
+
+            <p>
+                Confirm delivery only after your baby
+                has been delivered.
+            </p>
+
+            <form method="post"
+                  action="${pageContext.request.contextPath}/pregnancy-profile/confirm-delivery"
+                  onsubmit="return confirm('Confirm the actual delivery date and complete this pregnancy profile?');">
+
+                <input type="hidden"
+                       name="${_csrf.parameterName}"
+                       value="${_csrf.token}"/>
+
+                <input type="hidden"
+                       name="pregnancyId"
+                       value="${activeProfile.pregnancyId}"/>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Actual Delivery Date
+                    </label>
+
+                    <input type="date"
+                           name="actualDeliveryDate"
+                           class="form-control"
+                           max="${today}"
+                           required/>
+
+                </div>
+
+                <button type="submit"
+                        class="mc-delivery-button">
+
+                    Confirm Delivery
+
+                </button>
+
+            </form>
+
+            <p class="mc-delivery-note">
+
+                If you are still pregnant, no action
+                is required. Your pregnancy profile
+                will remain active.
+
+		            </p>
+		
+		        </section>
+		
+		    </c:if>
+		
+		</c:forEach>
+			
         </div>
     </div>
 
@@ -156,6 +260,8 @@
                                     <th>Expected Due Date</th>
                                     <th>Date Source</th>
                                     <th>Status</th>
+                                    <th>Actual Delivery Date</th>
+									<th>Pregnancy Outcome</th>
                                 </tr>
                             </thead>
 
@@ -167,7 +273,61 @@
                                         <td>${profile.lmpDate}</td>
                                         <td>${profile.expectedDueDate}</td>
                                         <td>${profile.dueDateSource}</td>
-                                        <td>${profile.pregnancyStatus}</td>
+                                       
+<td>
+
+    <c:choose>
+
+        <c:when test="${profile.pregnancyStatus eq 'ACTIVE'}">
+
+            <span class="mc-status-active">
+                Active
+            </span>
+
+        </c:when>
+
+        <c:otherwise>
+
+            <span class="mc-status-inactive">
+                Inactive
+            </span>
+
+        </c:otherwise>
+
+    </c:choose>
+
+</td>
+
+<td>
+
+    <c:out value="${profile.actualDeliveryDate}"
+           default="-"/>
+
+</td>
+
+<td>
+
+    <c:choose>
+
+        <c:when test="${profile.pregnancyOutcome eq 'DELIVERED'}">
+
+            <span class="mc-status-delivered">
+                Delivered
+            </span>
+
+        </c:when>
+
+        <c:otherwise>
+
+            <c:out value="${profile.pregnancyOutcome}"
+                   default="-"/>
+
+        </c:otherwise>
+
+    </c:choose>
+
+</td>
+
                                     </tr>
                                 </c:forEach>
                             </tbody>

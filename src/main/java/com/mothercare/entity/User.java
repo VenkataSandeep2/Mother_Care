@@ -3,6 +3,7 @@ package com.mothercare.entity;
 import java.time.LocalDateTime;
 
 
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -63,6 +64,12 @@ public class User
 
 	   @Column(name = "onboarding_completed_at")
 	   private LocalDateTime onboardingCompletedAt;
+	   
+	   @Column(name = "security_question", length = 200)
+	   private String securityQuestion;
+
+	   @Column(name = "security_answer", length = 255)
+	   private String securityAnswer;
 	  
 	   @PrePersist
 	   public void prePersist() {
@@ -211,6 +218,23 @@ public class User
 	  public void setUpdatedAt(LocalDateTime updatedAt) {
 		  this.updatedAt = updatedAt;
 	  }
+
+	  public String getSecurityQuestion() {
+		  return securityQuestion;
+	  }
+
+	  public void setSecurityQuestion(String securityQuestion) {
+		  this.securityQuestion = securityQuestion;
+	  }
+
+	  public String getSecurityAnswer() {
+		  return securityAnswer;
+	  }
+
+	  public void setSecurityAnswer(String securityAnswer) {
+		  this.securityAnswer = securityAnswer;
+	  }
+	  
 	  
 	  
 

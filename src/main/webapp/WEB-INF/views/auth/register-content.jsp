@@ -61,7 +61,7 @@
             </div>
 
             <div class="registration-terms">
-                <<input type="checkbox"id="terms"name="termsAccepted" value="true"required>
+                <input type="checkbox"id="terms"name="termsAccepted" value="true"required>
                 <label for="terms">
                     I agree to the Terms and Conditions.
                 </label>
@@ -84,7 +84,7 @@
     <div class="baby-showcase">
 
         <div class="baby-showcase-overlay">
-            <span>LOVE • CARE • GROWTH</span>
+            <span>LOVE CARE GROWTH</span>
             <h2>Little Moments,<br>Beautiful Memories.</h2>
             <p>
                 Supporting mothers and celebrating
@@ -101,8 +101,7 @@
                 <img src="/images/baby-3.jpg" alt="Baby smiling">
 
                 <img src="/images/baby-4.jpg" alt="Baby sleeping">
-                <img src="/images/baby-5.jpg" alt="Baby playing">
-                <img src="/images/baby-6.jpg" alt="Baby portrait">
+        
 
             </div>
 
@@ -114,8 +113,7 @@
                 <img src="/images/baby-3.jpg" alt="">
 
                 <img src="/images/baby-4.jpg" alt="">
-                <img src="/images/baby-5.jpg" alt="">
-                <img src="/images/baby-6.jpg" alt="">
+                
 
             </div>
 
