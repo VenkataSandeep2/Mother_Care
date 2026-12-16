@@ -45,7 +45,7 @@ public class BabyCareTranslation {
     @Column(name = "translated_short_description", columnDefinition = "TEXT")
     private String translatedShortDescription;
 
-    @Column(name = "translated_content", columnDefinition = "LONGTEXT",
+    @Column(name = "translated_content", columnDefinition = "TEXT",
             nullable = false)
     private String translatedContent;
 
