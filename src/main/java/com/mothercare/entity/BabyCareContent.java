@@ -39,7 +39,7 @@ public class BabyCareContent
     @Column(name = "thumbnail_url", length = 500)
 	private String thumbnailUrl;
 	
-    @Column(name = "detailed_content", columnDefinition = "LONGTEXT")
+    @Column(name = "detailed_content", columnDefinition = "TEXT")
 	private String detailedContent;
 	
     @Column(name = "featured", nullable = false)
